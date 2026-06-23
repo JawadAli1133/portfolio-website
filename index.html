@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Portfolio - Retro & Modern Pixel Art Website">
+    <title>Retro OS - Portfolio</title>
+    <!-- Google Fonts for retro/modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=VT323&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="theme-win95 crt-effects-on">
+    <!-- CRT screen overlay containing scanlines, vignette, and screen flicker -->
+    <div id="crt-screen">
+        <div id="crt-scanline"></div>
+        <div id="crt-vignette"></div>
+
+        <!-- Retro BIOS Boot / Loading Screen -->
+        <div id="boot-screen">
+            <div class="bios-log">
+                <p>ANTIGRAVITY BIOS v4.86, An Energy Star Ally</p>
+                <p>Copyright (C) 2026, Antigravity Systems Inc.</p>
+                <br>
+                <p class="bios-cpu">CPU: Retro-Modern Core i9 @ 8.00MHz</p>
+                <p class="bios-ram">Memory Test: <span id="memory-counter">0</span>KB OK</p>
+                <br>
+                <p>Detecting Primary Master ... [OK] PORTFOLIO-HDD</p>
+                <p>Detecting Sound Card ... [OK] DYNAMIC-SYNTH-8BIT</p>
+                <p>Detecting Visual Interface... [OK] CRT-VGA-MONITOR</p>
+                <br>
+                <div class="ascii-logo">
+                    ___ _____ ___ _____ _ _
+                    | _ \| __ | _ |_ _| || |
+                    | _/| _| | / | | | __ |
+                    |_| |___| |_|_\ |_| |_||_|
+                </div>
+                <br>
+                <p class="boot-prompt">LOADING SYSTEM FILES...</p>
+                <p class="boot-status">[####################] 100% SUCCESS</p>
+                <br>
+                <p class="blink-text cursor-pointer" id="boot-button">&gt;&gt; PRESS ANY KEY TO INITIALIZE DESKTOP
+                    &lt;&lt;</p>
+            </div>
+        </div>
+
+        <!-- MAIN DESKTOP INTERFACE (Shown on Desktop/Tablets) -->
+        <div id="desktop-interface">
+            <!-- Animated Synthwave/Retro Grid Canvas Background -->
+            <canvas id="desktop-bg-canvas"></canvas>
+            <div id="desktop-grid-overlay"></div>
+
+            <!-- Desktop Icons Grid -->
+            <div class="desktop-icons">
+                <div class="desktop-icon" id="icon-about" data-window="win-about">
+                    <div class="icon-sprite icon-about"></div>
+                    <span class="icon-label">ABOUT_ME.TXT</span>
+                </div>
+                <div class="desktop-icon" id="icon-projects" data-window="win-projects">
+                    <div class="icon-sprite icon-projects"></div>
+                    <span class="icon-label">MY_PROJECTS.EXE</span>
+                </div>
+                <div class="desktop-icon" id="icon-skills" data-window="win-skills">
+                    <div class="icon-sprite icon-skills"></div>
+                    <span class="icon-label">SKILLS.PKG</span>
+                </div>
+                <div class="desktop-icon" id="icon-game" data-window="win-game">
+                    <div class="icon-sprite icon-game"></div>
+                    <span class="icon-label">RETRO_GAME.ROM</span>
+                </div>
+                <div class="desktop-icon" id="icon-contact" data-window="win-contact">
+                    <div class="icon-sprite icon-contact"></div>
+                    <span class="icon-label">CONTACT.BAT</span>
+                </div>
+            </div>
+
+            <!-- Windows Container -->
+            <div id="windows-container">
+
+                <!-- WINDOW: ABOUT ME -->
+                <div class="window" id="win-about" style="top: 8%; left: 10%; width: 480px; z-index: 10;">
+                    <div class="window-titlebar">
+                        <div class="titlebar-info">
+                            <div class="titlebar-icon icon-about-small"></div>
+                            <span class="titlebar-text">ABOUT_ME.TXT - Notepad</span>
+                        </div>
+                        <div class="titlebar-controls">
+                            <button class="win-btn win-btn-minimize" aria-label="Minimize"></button>
+                            <button class="win-btn win-btn-maximize" aria-label="Maximize"></button>
+                            <button class="win-btn win-btn-close" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="window-content font-readable">
+                        <div class="about-layout">
+                            <div class="profile-pic-container">
+                                <!-- Pixel art avatar will go here -->
+                                <img id="profile-avatar" src="assets/avatar.png" alt="Developer Avatar"
+                                    class="pixel-art border-retro">
+                                <div class="badge-retro">LVL 99 DEV</div>
+                            </div>
+                            <div class="about-text">
+                                <h2>Python Developer</h2>
+                                <p>Python developer with 2+ years of experience in AI & Machine Learning, Automation,
+                                    Web Development, and Data Analysis.</p>
+                                <p>I build practical, well-structured solutions — whether that's an ML model, an
+                                    automation script, or a full web app.</p>
+                                <p>Let's turn your idea into something that works.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="window-statusbar">
+                        <span class="status-cell">Lines: 12</span>
+                        <span class="status-cell">Ln 1, Col 1</span>
+                        <span class="status-cell">UTF-8</span>
+                    </div>
+                </div>
+
+                <!-- WINDOW: PROJECTS -->
+                <div class="window" id="win-projects" style="top: 15%; left: 30%; width: 620px; z-index: 5;">
+                    <div class="window-titlebar">
+                        <div class="titlebar-info">
+                            <div class="titlebar-icon icon-projects-small"></div>
+                            <span class="titlebar-text">MY_PROJECTS.EXE - Portfolio Browser</span>
+                        </div>
+                        <div class="titlebar-controls">
+                            <button class="win-btn win-btn-minimize" aria-label="Minimize"></button>
+                            <button class="win-btn win-btn-maximize" aria-label="Maximize"></button>
+                            <button class="win-btn win-btn-close" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="window-content font-readable project-content-padding">
+                        <div class="projects-browser-layout">
+                            <aside class="folders-tree">
+                                <div class="tree-item active" data-folder="all">📁 All_Projects</div>
+                                <div class="tree-item" data-folder="ai">📁 AI_&_ML</div>
+                                <div class="tree-item" data-folder="data">📁 Data_&_Analysis</div>
+                                <div class="tree-item" data-folder="nlp">📁 NLP_&_GenAI</div>
+                            </aside>
+                            <div class="projects-grid" id="projects-grid-container">
+                                <!-- Project cards loaded dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="window-statusbar">
+                        <span id="projects-status-text" class="status-cell">5 files detected</span>
+                        <span class="status-cell">Ready</span>
+                    </div>
+                </div>
+
+                <!-- WINDOW: SKILLS -->
+                <div class="window" id="win-skills" style="top: 25%; left: 20%; width: 500px; z-index: 3;">
+                    <div class="window-titlebar">
+                        <div class="titlebar-info">
+                            <div class="titlebar-icon icon-skills-small"></div>
+                            <span class="titlebar-text">SKILLS.PKG - Skill Inventory</span>
+                        </div>
+                        <div class="titlebar-controls">
+                            <button class="win-btn win-btn-minimize" aria-label="Minimize"></button>
+                            <button class="win-btn win-btn-maximize" aria-label="Maximize"></button>
+                            <button class="win-btn win-btn-close" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="window-content font-readable">
+                        <h3 class="retro-sub-title">CHARACTER STATS</h3>
+                        <div class="skills-sheet">
+                            <!-- Skill 1 -->
+                            <div class="skill-item">
+                                <div class="skill-header">
+                                    <span class="skill-name">⚔️ AI & DEEP LEARNING (YOLOv8, OpenCV)</span>
+                                    <span class="skill-pct">90%</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill progress-glow-cyan" style="width: 0%;" data-target="90%">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skill 2 -->
+                            <div class="skill-item">
+                                <div class="skill-header">
+                                    <span class="skill-name"> NLP & GENAI (RAG, LangChain)</span>
+                                    <span class="skill-pct">88%</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill progress-glow-pink" style="width: 0%;" data-target="88%">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skill 3 -->
+                            <div class="skill-item">
+                                <div class="skill-header">
+                                    <span class="skill-name"> BACKEND & AGENTS (Flask, MongoDB)</span>
+                                    <span class="skill-pct">85%</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill progress-glow-cyan" style="width: 0%;" data-target="85%">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skill 4 -->
+                            <div class="skill-item">
+                                <div class="skill-header">
+                                    <span class="skill-name">DATA ANALYSIS (Clustering, Scikit-Learn)</span>
+                                    <span class="skill-pct">87%</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill progress-glow-pink" style="width: 0%;" data-target="87%">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Skill 5 -->
+                            <div class="skill-item">
+                                <div class="skill-header">
+                                    <span class="skill-name"> Database & APIs (MongoDB, REST APIs, vector DBs)</span>
+                                    <span class="skill-pct">80%</span>
+                                </div>
+                                <div class="skill-bar-container">
+                                    <div class="skill-bar-fill progress-glow-cyan" style="width: 0%;" data-target="80%">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="skills-perks">
+                            <h4>UNLOCKED PERKS:</h4>
+                            <ul>
+                                <li>Agentic AI & Human-in-the-Loop Systems</li>
+                                <li>Real-Time ML Inference & Computer Vision</li>
+                                <li>RAG Pipelines & LLM Integration</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="window-statusbar">
+                        <span class="status-cell">Class: Fullstack Sorcerer</span>
+                        <span class="status-cell">Level: 99</span>
+                    </div>
+                </div>
+
+                <!-- WINDOW: RETRO GAME -->
+                <div class="window" id="win-game" style="top: 5%; left: 45%; width: 440px; z-index: 4;">
+                    <div class="window-titlebar">
+                        <div class="titlebar-info">
+                            <div class="titlebar-icon icon-game-small"></div>
+                            <span class="titlebar-text">RETRO_GAME.ROM - Astro Catcher</span>
+                        </div>
+                        <div class="titlebar-controls">
+                            <button class="win-btn win-btn-minimize" aria-label="Minimize"></button>
+                            <button class="win-btn win-btn-maximize" aria-label="Maximize"></button>
+                            <button class="win-btn win-btn-close" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="window-content font-readable game-window-content">
+                        <div class="game-dashboard">
+                            <span>Score: <b id="game-score">0</b></span>
+                            <span>High Score: <b id="game-highscore">0</b></span>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="game-canvas" width="400" height="300"></canvas>
+                            <div id="game-start-overlay" class="game-overlay-panel">
+                                <h3>ASTRO CATCHER</h3>
+                                <p>Catch falling yellow Skill Sparks ⭐</p>
+                                <p>Avoid pink Bug Spikes 👾</p>
+                                <p>Controls: Use Left / Right Arrow Keys (or mouse/touch)</p>
+                                <button id="start-game-btn" class="retro-btn">START GAME</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="window-statusbar">
+                        <span id="game-status-label" class="status-cell">Ready to play</span>
+                        <span class="status-cell">ROM: Active</span>
+                    </div>
+                </div>
+
+                <!-- WINDOW: CONTACT FORM -->
+                <div class="window" id="win-contact" style="top: 30%; left: 35%; width: 480px; z-index: 2;">
+                    <div class="window-titlebar">
+                        <div class="titlebar-info">
+                            <div class="titlebar-icon icon-contact-small"></div>
+                            <span class="titlebar-text">CONTACT.BAT - Interactive Terminal</span>
+                        </div>
+                        <div class="titlebar-controls">
+                            <button class="win-btn win-btn-minimize" aria-label="Minimize"></button>
+                            <button class="win-btn win-btn-maximize" aria-label="Maximize"></button>
+                            <button class="win-btn win-btn-close" aria-label="Close"></button>
+                        </div>
+                    </div>
+                    <div class="window-content font-terminal terminal-panel">
+                        <div class="terminal-history" id="terminal-history-list">
+                            <p>Loading Contact Wizard Module...</p>
+                            <p>Establishing secure socket handshake...</p>
+                            <p>Connected to Antigravity Mail Gateway.</p>
+                            <br>
+                            <p class="text-green">Please enter your message details below:</p>
+                        </div>
+                        <form id="terminal-form" onsubmit="return false;">
+                            <div class="terminal-input-row">
+                                <span class="terminal-prompt" id="terminal-prompt-text">NAME:</span>
+                                <input type="text" id="terminal-input-box" class="terminal-input" autocomplete="off"
+                                    autofocus>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="window-statusbar">
+                        <span class="status-cell">Port: 443</span>
+                        <span class="status-cell">Secure Tunnel</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TASKBAR AT THE BOTTOM -->
+            <footer id="taskbar">
+                <button id="start-button">
+                    <div class="start-icon"></div>
+                    <span>Start</span>
+                </button>
+
+                <!-- Active tasks indicators -->
+                <div id="taskbar-tasks"></div>
+
+                <!-- System Tray -->
+                <div id="system-tray">
+                    <button class="tray-icon" id="tray-theme-toggle" title="Switch Retro Theme">🎨</button>
+                    <button class="tray-icon" id="tray-audio-toggle" title="Mute/Unmute Audio">🔊</button>
+                    <button class="tray-icon" id="tray-crt-toggle" title="Toggle CRT Effects">📺</button>
+                    <div id="system-clock">12:00 PM</div>
+                </div>
+            </footer>
+
+            <!-- START MENU POPUP -->
+            <div id="start-menu" class="hidden">
+                <div class="start-menu-sidebar">
+                    <div class="sidebar-text">RETRO OS v95</div>
+                </div>
+                <div class="start-menu-links">
+                    <a href="https://github.com" target="_blank" class="start-link-item">
+                        <span class="start-link-icon github-icon"></span>
+                        <span>Github Profile</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="start-link-item">
+                        <span class="start-link-icon linkedin-icon"></span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="#" id="start-link-resume" class="start-link-item">
+                        <span class="start-link-icon resume-icon"></span>
+                        <span>Download Resume</span>
+                    </a>
+                    <div class="start-divider"></div>
+                    <div class="theme-submenu">
+                        <div class="theme-submenu-title">🎨 Change Theme</div>
+                        <div class="theme-option" data-theme="win95">Windows 95 Classic</div>
+                        <div class="theme-option" data-theme="neon">Synthwave Cyberpunk</div>
+                        <div class="theme-option" data-theme="matrix">Matrix Terminal</div>
+                        <div class="theme-option" data-theme="gameboy">GameBoy Emerald</div>
+                    </div>
+                    <div class="start-divider"></div>
+                    <div id="start-menu-shutdown" class="start-link-item">
+                        <span class="start-link-icon shutdown-icon"></span>
+                        <span>Shut Down...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PORTABLE HANDHELD CONSOLE SHELL (Active on Mobile Screen Widths) -->
+        <div id="handheld-shell">
+            <div class="handheld-body">
+                <div class="handheld-top-bar">
+                    <div class="dot-matrix-indicator">POWER <div class="power-led led-on"></div>
+                    </div>
+                </div>
+
+                <!-- Handheld Screen Area -->
+                <div class="handheld-screen-border">
+                    <div class="handheld-screen-lens">
+                        <div id="handheld-screen-content">
+                            <!-- Mobile Menu View -->
+                            <div id="handheld-menu" class="handheld-view active">
+                                <div class="handheld-header">
+                                    <h1 class="pixel-text">RETRO-DEV</h1>
+                                    <div class="sub-header-ticker">PORTFOLIO V1.0</div>
+                                </div>
+                                <nav class="handheld-nav-list">
+                                    <div class="handheld-nav-item selected" data-view="hh-about">
+                                        <span class="selector-arrow">&gt;</span> ABOUT_ME.TXT
+                                    </div>
+                                    <div class="handheld-nav-item" data-view="hh-projects">
+                                        <span class="selector-arrow">&nbsp;</span> MY_PROJECTS.EXE
+                                    </div>
+                                    <div class="handheld-nav-item" data-view="hh-skills">
+                                        <span class="selector-arrow">&nbsp;</span> SKILLS.PKG
+                                    </div>
+                                    <div class="handheld-nav-item" data-view="hh-contact">
+                                        <span class="selector-arrow">&nbsp;</span> CONTACT.BAT
+                                    </div>
+                                </nav>
+                                <div class="handheld-footer">
+                                    <span>[A] SELECT</span>
+                                    <span>[SELECT] COLOR</span>
+                                </div>
+                            </div>
+
+                            <!-- Mobile About View -->
+                            <div id="hh-about" class="handheld-view">
+                                <div class="handheld-view-header">
+                                    <span>ABOUT_ME.TXT</span>
+                                    <span class="hh-close-btn">X</span>
+                                </div>
+                                <div class="handheld-scroll-content">
+                                    <div class="pixel-portrait-placeholder"></div>
+                                    <h3>LVL 99 DEVELOPER</h3>
+                                    <<p>Python developer with 2+ years of experience in AI & Machine Learning,
+                                        Automation, Web Development, and Data Analysis.</p>
+                                        <p>I build practical, well-structured solutions — whether that's an ML model, an
+                                            automation script, or a full web app.</p>
+                                        <p>Let's turn your idea into something that works.</p>
+                                </div>
+                                <div class="handheld-view-footer">[B] BACK</div>
+                            </div>
+
+                            <!-- Mobile Projects View -->
+                            <div id="hh-projects" class="handheld-view">
+                                <div class="handheld-view-header">
+                                    <span>PROJECTS</span>
+                                    <span class="hh-close-btn">X</span>
+                                </div>
+                                <div class="handheld-scroll-content" id="hh-projects-list">
+                                    <!-- Populated by JS -->
+                                </div>
+                                <div class="handheld-view-footer">[B] BACK</div>
+                            </div>
+
+                            <!-- Mobile Skills View -->
+                            <div id="hh-skills" class="handheld-view">
+                                <div class="handheld-view-header">
+                                    <span>SKILLS INVENTORY</span>
+                                    <span class="hh-close-btn">X</span>
+                                </div>
+                                <div class="handheld-scroll-content">
+                                    <div class="hh-skill-row">
+                                        <span>AI & ML</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="hh-bar">
+                                        <div class="hh-bar-fill" style="width: 90%"></div>
+                                    </div>
+
+                                    <div class="hh-skill-row">
+                                        <span>NLP & GENAI</span>
+                                        <span>88%</span>
+                                    </div>
+                                    <div class="hh-bar">
+                                        <div class="hh-bar-fill" style="width: 88%"></div>
+                                    </div>
+
+                                    <div class="hh-skill-row">
+                                        <span>BACKEND & AGENTS</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="hh-bar">
+                                        <div class="hh-bar-fill" style="width: 85%"></div>
+                                    </div>
+
+                                    <div class="hh-skill-row">
+                                        <span>DATA ANALYSIS</span>
+                                        <span>87%</span>
+                                    </div>
+                                    <div class="hh-bar">
+                                        <div class="hh-bar-fill" style="width: 87%"></div>
+                                    </div>
+                                </div>
+                                <div class="handheld-view-footer">[B] BACK</div>
+                            </div>
+
+                            <!-- Mobile Contact View -->
+                            <div id="hh-contact" class="handheld-view">
+                                <div class="handheld-view-header">
+                                    <span>CONTACT.BAT</span>
+                                    <span class="hh-close-btn">X</span>
+                                </div>
+                                <div class="handheld-scroll-content">
+                                    <p>Find me at:</p>
+                                    <p class="link-highlight">github.com/retro</p>
+                                    <p class="link-highlight">linkedin.com/in/retro</p>
+                                    <br>
+                                    <p>Or write email to:</p>
+                                    <p class="link-highlight">jawadaliamjad1113@gmail.com</p>
+                                </div>
+                                <div class="handheld-view-footer">[B] BACK</div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="handheld-label">
+                    <span class="logo-retro">Antigravity</span>
+                    <span class="logo-detail">COLOR</span>
+                </div>
+
+                <!-- Handheld Buttons Layout -->
+                <div class="handheld-controls">
+                    <div class="dpad-container">
+                        <div class="dpad">
+                            <div class="dpad-btn dpad-up" id="btn-dpad-up"></div>
+                            <div class="dpad-btn dpad-right" id="btn-dpad-right"></div>
+                            <div class="dpad-btn dpad-down" id="btn-dpad-down"></div>
+                            <div class="dpad-btn dpad-left" id="btn-dpad-left"></div>
+                            <div class="dpad-center"></div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <div class="action-btn-wrapper">
+                            <button class="action-btn button-b" id="btn-b-action"></button>
+                            <label>B</label>
+                        </div>
+                        <div class="action-btn-wrapper">
+                            <button class="action-btn button-a" id="btn-a-action"></button>
+                            <label>A</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-buttons">
+                    <div class="menu-btn-wrapper">
+                        <button class="menu-btn select-btn" id="btn-select-action"></button>
+                        <label>SELECT</label>
+                    </div>
+                    <div class="menu-btn-wrapper">
+                        <button class="menu-btn start-btn" id="btn-start-action"></button>
+                        <label>START</label>
+                    </div>
+                </div>
+
+                <div class="speaker-grille">
+                    <div class="grille-line"></div>
+                    <div class="grille-line"></div>
+                    <div class="grille-line"></div>
+                    <div class="grille-line"></div>
+                    <div class="grille-line"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden audio element for fallbacks, but we use Web Audio API Synthesizer by default -->
+    <div id="audio-container" style="display:none;"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
